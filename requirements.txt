@@ -1,0 +1,29 @@
+# RAG Q&A Chatbot — Python Dependencies
+# Install with: pip install -r requirements.txt
+# Requires Python 3.10+
+# Also requires system packages: tesseract-ocr, poppler-utils
+
+# ── PDF Parsing & Chunking ────────────────────────────────────────────────────
+unstructured[pdf]==0.17.2          # Core document parsing
+unstructured-inference==0.7.36     # hi_res PDF layout detection
+pytesseract==0.3.13                # OCR wrapper for Tesseract
+pdf2image==1.17.0                  # PDF page rasterisation (used by unstructured)
+pdfminer.six==20231228             # PDF text extraction backend
+pillow==11.2.1                     # Image processing
+
+# ── LLM & LangChain ──────────────────────────────────────────────────────────
+langchain-core==0.3.59             # Core LangChain abstractions (Document, Messages)
+langchain-openai==0.3.16           # OpenAI-compatible client (used for Groq)
+langchain-community==0.3.23        # Community integrations (Chroma wrapper)
+langchain-huggingface==0.1.2       # HuggingFace embeddings integration
+openai==1.78.1                     # OpenAI SDK (required by langchain-openai)
+
+# ── Vector Store ─────────────────────────────────────────────────────────────
+chromadb==0.6.3                    # Local vector database
+
+# ── Embeddings ───────────────────────────────────────────────────────────────
+sentence-transformers==4.1.0       # BAAI/bge-small-en-v1.5 embedding model
+huggingface-hub==0.30.2            # Model downloads from HuggingFace
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv==1.1.0               # Load GROQ_API_KEY from .env file
